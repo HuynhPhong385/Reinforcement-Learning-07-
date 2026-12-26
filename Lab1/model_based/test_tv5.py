@@ -4,6 +4,7 @@
 import numpy as np
 
 from model_estimation import estimate_model
+from value_iteration import value_iteration
 
 N_STATES, N_GRID, TERMINAL = 4, 3, 3  # states lưới 0..2, terminal = 3
 
@@ -69,10 +70,65 @@ def test_estimate_invalid():
     print("test_estimate_invalid OK")
 
 
+def test_vi_analytic():
+    # 1 state (0) tự chuyển về chính nó, R=1: V* = 1/(1-gamma) = 100 với gamma=0.99
+    m = estimate_model([0] * 10, [0] * 10, [1.0] * 10, [0] * 10, 2, 1)
+    res = value_iteration(m, gamma=0.99, theta=1e-4)
+    assert res.converged and abs(res.V[0] - 100.0) < 0.05, res.V
+    assert res.V[1] == 0.0 and res.policy[0] == 0  # terminal = 1
+    # gamma = 0: V* = max_a R(s,a); hai action R = 1 và 5 -> chọn action 1, V = 5 (kiểm chứng tay)
+    m2 = estimate_model([0, 0], [0, 1], [1.0, 5.0], [0, 0], 2, 1)
+    res2 = value_iteration(m2, gamma=0.0, theta=1e-12)
+    assert res2.V[0] == 5.0 and res2.policy[0] == 1
+    print("test_vi_analytic OK")
+
+
+def test_vi_terminal_and_unseen():
+    # chỉ chuyển tới terminal với R=1 -> V = 1 (gamma*V[terminal] = 0)
+    m = estimate_model([0] * 5, [0] * 5, [1.0] * 5, [TERMINAL] * 5, N_STATES, N_GRID)
+    res = value_iteration(m, gamma=0.99, theta=1e-12)
+    assert res.V[0] == 1.0 and res.V[TERMINAL] == 0.0 and res.policy[0] == 0
+    # state 2 không có mẫu nào: V = 0, policy mặc định 0, không crash
+    assert res.V[2] == 0.0 and res.policy[2] == 0 and 2 in m.unseen_states
+    print("test_vi_terminal_and_unseen OK")
+
+
+def test_vi_stopping_and_invalid():
+    m = estimate_model([0] * 10, [0] * 10, [1.0] * 10, [0] * 10, 2, 1)
+    assert value_iteration(m, theta=10.0).n_iter == 1  # delta đầu = 1 < 10
+    res = value_iteration(m, theta=1e-12, max_iter=1)
+    assert not res.converged and res.n_iter == 1 and res.final_delta >= 1e-12
+    expect_value_error(lambda: value_iteration(m, gamma=1.5), "gamma > 1")
+    expect_value_error(lambda: value_iteration(m, theta=0), "theta = 0")
+    expect_value_error(lambda: value_iteration(m, max_iter=0), "max_iter = 0")
+    print("test_vi_stopping_and_invalid OK")
+
+
+def test_vi_integration_real_data():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).parent.parent / "discretization"))
+    from discretization import load_transitions
+
+    data = Path(__file__).parent / "data" / "transitions_mixed.npz"
+    disc, s, a, r, s2 = load_transitions(data, "A_6x6x6x6")
+    m = estimate_model(s[:50_000], a[:50_000], r[:50_000], s2[:50_000],
+                       disc.n_states, disc.n_grid)
+    res = value_iteration(m, gamma=0.99, theta=1e-4)
+    assert np.isfinite(res.V).all() and res.V[disc.terminal] == 0.0
+    assert set(res.policy.tolist()) <= {0, 1}
+    assert res.V.max() <= 100.0 + 1e-6  # chặn lý thuyết R_max/(1-gamma)
+    print(f"test_vi_integration_real_data OK (n_iter={res.n_iter}, converged={res.converged})")
+
+
 if __name__ == "__main__":
     test_estimate_normal()
     test_estimate_invariant()
     test_estimate_unseen_and_coverage()
     test_estimate_terminal()
     test_estimate_invalid()
-    print("ALL MODEL ESTIMATION TESTS PASSED")
+    test_vi_analytic()
+    test_vi_terminal_and_unseen()
+    test_vi_stopping_and_invalid()
+    test_vi_integration_real_data()
+    print("ALL TV5 TESTS PASSED")
