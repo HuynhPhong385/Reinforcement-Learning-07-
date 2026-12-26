@@ -15,6 +15,9 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+DEFAULT_GAMMA = 0.99
+DEFAULT_THETA = 1e-4
+
 
 @dataclass
 class VIResult:
@@ -41,7 +44,7 @@ def _backup(model, V, gamma):
     return Q
 
 
-def greedy_policy(model, V, gamma=0.99):
+def greedy_policy(model, V, gamma=DEFAULT_GAMMA):
     """Suy chính sách tham lam từ V: policy[s] = argmax_a Q(s,a) (unseen không được chọn)."""
     Q = _backup(model, V, gamma)
     policy = np.argmax(Q, axis=1).astype(np.int64)  # hàng toàn -inf -> argmax trả 0
@@ -49,7 +52,7 @@ def greedy_policy(model, V, gamma=0.99):
     return policy, Q
 
 
-def value_iteration(model, gamma=0.99, theta=1e-4, max_iter=10_000):
+def value_iteration(model, gamma=DEFAULT_GAMMA, theta=DEFAULT_THETA, max_iter=10_000):
     """Chạy Value Iteration tới khi max|ΔV| < theta hoặc chạm max_iter.
 
     Trả VIResult kèm số vòng lặp, delta cuối, lịch sử delta và thời gian chạy

@@ -54,8 +54,8 @@ CartPole thật, seed 1000–1099.
 
 | Cấu hình | States | Phủ ≥1 | Phủ ≥10 | Median mẫu/(s,a) | Vòng VI | Thời gian VI | V_max | Đánh giá thật (bước/episode) |
 |---|---|---|---|---|---|---|---|---|
-| A_6x6x6x6 | 1.297 | 100,00% | 98,26% | 79 | 450 | 0,061 s | 56,33 | TB 197,77 · median 191,5 · max 265 |
-| B_6x6x12x12 | 5.185 | 99,53% | 74,17% | 19 | 918 | 0,255 s | 99,99 | TB 440,74 · median 481 · max 500 · đạt 500 ở 49% |
+| A_6x6x6x6 | 1.297 | 100,00% | 98,26% | 79 | 450 | 0,042 s | 56,33 | TB 197,77 · median 191,5 · max 265 |
+| B_6x6x12x12 | 5.185 | 99,53% | 74,17% | 19 | 918 | 0,263 s | 99,99 | TB 440,74 · median 481 · max 500 · đạt 500 ở 49% |
 
 Độ phủ khớp đúng số TV4 đã công bố cho bộ `mixed`. Biểu đồ hội tụ: `results/vi_convergence.png`
 (delta giảm tuyến tính theo log số vòng, A hội tụ sau 450 vòng, B sau 918 vòng ở cùng `θ`).

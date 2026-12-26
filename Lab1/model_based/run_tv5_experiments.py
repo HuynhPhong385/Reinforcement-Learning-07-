@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "discretization"))
 from discretization import load_transitions  # noqa: E402
 
 from model_estimation import estimate_model  # noqa: E402
-from value_iteration import value_iteration  # noqa: E402
+from value_iteration import DEFAULT_GAMMA, DEFAULT_THETA, value_iteration  # noqa: E402
 
 HERE = Path(__file__).parent
 SEED = 42
@@ -53,8 +53,8 @@ def main():
     ap = argparse.ArgumentParser(description="TV5: estimate model + Value Iteration + sample-size study")
     ap.add_argument("--data", default=str(HERE / "data" / "transitions_mixed.npz"))
     ap.add_argument("--configs", nargs="+", default=["A_6x6x6x6", "B_6x6x12x12"])
-    ap.add_argument("--gamma", type=float, default=0.99)
-    ap.add_argument("--theta", type=float, default=1e-4)
+    ap.add_argument("--gamma", type=float, default=DEFAULT_GAMMA)
+    ap.add_argument("--theta", type=float, default=DEFAULT_THETA)
     ap.add_argument("--max-iter", type=int, default=10_000)
     ap.add_argument("--eval-episodes", type=int, default=100)
     ap.add_argument("--sample-config", default="A_6x6x6x6",
