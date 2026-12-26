@@ -1,0 +1,3 @@
+algorithm,converged,outer_iterations,evaluation_sweeps,runtime_s,peak_tracked_mib,final_delta,optimality_residual
+Value Iteration (TV5),True,918,0,1.3179813000606373,0.9800262451171875,9.941992837525504e-05,9.842572909235514e-05
+Policy Iteration (TV6),True,8,4446,1.920835500000976,1.8977718353271484,9.921769469656283e-05,9.813987087170517e-05

@@ -1,0 +1,29 @@
+{
+  "model_file": "model_B_6x6x12x12.npz",
+  "n_states": 5185,
+  "n_actions": 2,
+  "gamma": 0.99,
+  "theta": 0.0001,
+  "observed_pairs": 10319,
+  "total_pairs": 10368,
+  "terminal_states": 1,
+  "unseen_nonterminal_states": 2,
+  "active_states": 5182,
+  "policy_disagreement": 0,
+  "max_value_difference": 0.009842572909079195,
+  "benchmark_repeats": 3,
+  "main_seed": 42,
+  "episodes": 500,
+  "stability_seeds": [
+    0,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "stability_episodes": 100,
+  "config": "B_6x6x12x12",
+  "terminal_id": 5184,
+  "saved_vi_value_max_diff": 0.0,
+  "saved_vi_policy_disagreement": 0
+}

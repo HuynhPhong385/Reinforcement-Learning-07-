@@ -1,0 +1,17 @@
+# Kết quả thực nghiệm TV6
+- Model: model_B_6x6x12x12.npz; states=5185; gamma=0.99; theta=0.0001.
+- Coverage: 10319/10368 nonterminal state-action; 2 nonterminal states không có mẫu.
+- VI: 918 Bellman sweeps, hội tụ=True; median runtime=1.317981 s.
+- PI: 8 vòng ngoài, 4446 evaluation sweeps, hội tụ=True; median runtime=1.920836 s.
+- Peak tracked allocations VI=0.980 MiB, PI=1.898 MiB (không phải tổng RAM).
+- Chênh lệch max giá trị VI/PI: 0.00984257; policy khác nhau tại 0 active states.
+- Trong lần benchmark này, thời gian trung vị thấp hơn: VI. Không suy rộng cho mọi MDP.
+- Đánh giá CartPole: 500 episodes mỗi agent, seed gốc=42.
+  - Random Agent: reward 22.11 ± 12.34; success=0.0%.
+  - Value Iteration: reward 453.30 ± 68.45; success=61.0%. Tỷ lệ bước chọn action chưa quan sát=0.00%.
+  - Policy Iteration: reward 453.30 ± 68.45; success=61.0%. Tỷ lệ bước chọn action chưa quan sát=0.00%.
+  - Random Agent: mean giữa các seed=23.09; SD giữa seed means=1.39.
+  - Value Iteration: mean giữa các seed=448.53; SD giữa seed means=7.33.
+  - Policy Iteration: mean giữa các seed=448.53; SD giữa seed means=7.33.
+- So sánh bằng bảng/biểu đồ đã xuất. Reward cao và success cao là hiệu quả; SD và fallback phản ánh độ ổn định/coverage.
+- Giới hạn: rời rạc hóa, thiếu coverage, sai số P/R, policy trên model không bảo đảm tối ưu trong CartPole liên tục; đánh giá nhiều seed ở đây không tái ước lượng model.

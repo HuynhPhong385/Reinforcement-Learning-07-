@@ -1,0 +1,4 @@
+agent,mean_reward_across_seeds,std_between_seed_means,mean_success_pct
+Random Agent,23.092000000000002,1.3887656389758496,0.0
+Value Iteration,448.534,7.33350734642026,56.6
+Policy Iteration,448.534,7.33350734642026,56.6
