@@ -1,5 +1,3 @@
-# Module của TV4 (Lab1_TV4/discretization/discretization.py), chép nguyên vẹn vào repo
-# để TV5/TV6 dùng chung một bản Discretizer/load_transitions. Không sửa logic tại đây.
 import csv
 from pathlib import Path
 
