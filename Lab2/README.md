@@ -1,4 +1,4 @@
-# Lab 2 - FrozenLake (phần TV1)
+# Lab 2 - FrozenLake 
 
 ## Chạy
     pip install -r requirements.txt
@@ -27,12 +27,4 @@
 - `terminated`: không cộng giá trị state kế tiếp. `truncated` (hết bước): vẫn bootstrap.
 - `rewards` là tổng reward không chiết khấu của từng episode.
 
-## Checklist kiểm thử
-- [x] Môi trường khởi tạo được, 16 state, 4 action
-- [x] Reward và xác suất chuyển trạng thái đã kiểm tra trong notebook
-- [x] Notebook TV1 chạy lại được từ đầu
-- [ ] Có q_learning.py (TV2) đúng giao diện
-- [ ] Có sarsa.py (TV3) đúng giao diện
-- [ ] `python run_lab2.py --all-seeds` chạy hết, sinh CSV
-- [ ] Cùng seed, chạy 2 lần cho cùng kết quả
-- [ ] Tích hợp notebook đánh giá (TV4, TV5, TV7)
+
