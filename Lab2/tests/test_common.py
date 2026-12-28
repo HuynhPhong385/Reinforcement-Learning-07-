@@ -69,3 +69,18 @@ def test_run_one_with_fake_train(monkeypatch):
 
     Q, rewards = run_lab2.run_one(fake_train, False, 0)
     assert Q.shape == (16, 4) and len(rewards) == 3
+
+
+# Integration: chạy một seed không được ghi đè CSV của --all-seeds
+def test_single_and_all_seeds_csv_are_separate(monkeypatch, tmp_path):
+    monkeypatch.setattr(C, "N_EPISODES", 2)
+    monkeypatch.setattr(C, "EVAL_EPISODES", 2)
+    monkeypatch.setattr(run_lab2, "ROOT", tmp_path)
+    fake = lambda env, n, *args: (np.zeros((16, 4)), [0.0] * n)
+    monkeypatch.setattr(run_lab2, "load_algorithms", lambda: {"fake": fake})
+    for argv in (["run_lab2.py", "--all-seeds"], ["run_lab2.py"]):
+        monkeypatch.setattr("sys.argv", argv)
+        run_lab2.main()
+    out = tmp_path / "results"
+    assert (out / "experiment_results.csv").exists()
+    assert (out / f"experiment_results_seed{C.SEED}.csv").exists()
