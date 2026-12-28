@@ -5,8 +5,8 @@ Giao diện TV2 (q_learning/q_learning.py) và TV3 (sarsa/sarsa.py) phải cung 
     train(env, n_episodes, alpha, gamma, eps_start, eps_min, eps_decay, rng)
         -> (Q, rewards)      # Q: (nS, nA); rewards: độ dài n_episodes
 
-Chạy:  python run_lab2.py            (seed mặc định)
-       python run_lab2.py --all-seeds
+Chạy:  python run_lab2.py            (seed mặc định -> results/experiment_results_seed42.csv)
+       python run_lab2.py --all-seeds (-> results/experiment_results.csv)
 """
 import argparse
 import csv
@@ -71,7 +71,8 @@ def main():
                        "eps_decay": C.EPS_DECAY, **C.evaluate_policy(Q, slippery)}
                 rows.append(row)
                 print(f"{tag}: success_rate={row['success_rate']:.3f}")
-    with open(out / "experiment_results.csv", "w", newline="", encoding="utf-8") as f:
+    name = "experiment_results.csv" if len(seeds) > 1 else f"experiment_results_seed{seeds[0]}.csv"
+    with open(out / name, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=rows[0].keys())
         writer.writeheader()
         writer.writerows(rows)
