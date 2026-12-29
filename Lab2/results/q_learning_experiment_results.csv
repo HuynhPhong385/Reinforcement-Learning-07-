@@ -1,0 +1,3 @@
+algorithm,experiment,is_slippery,episodes,alpha,gamma,eps_start,eps_min,eps_decay,mean_reward,success_rate,mean_steps
+Q-learning,deterministic,False,20000,0.1,0.99,1.0,0.01,0.9995,1.0,1.0,6.0
+Q-learning,slippery,True,20000,0.1,0.99,1.0,0.01,0.9995,0.763,0.763,46.182

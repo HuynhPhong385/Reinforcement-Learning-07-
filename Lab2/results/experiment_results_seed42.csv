@@ -1,0 +1,5 @@
+algorithm,experiment,is_slippery,seed,episodes,alpha,gamma,eps_start,eps_min,eps_decay,mean_reward,success_rate,mean_steps
+q_learning,deterministic,False,42,20000,0.1,0.99,1.0,0.01,0.9995,1.0,1.0,6.0
+sarsa,deterministic,False,42,20000,0.1,0.99,1.0,0.01,0.9995,1.0,1.0,6.0
+q_learning,slippery,True,42,20000,0.1,0.99,1.0,0.01,0.9995,0.763,0.763,46.182
+sarsa,slippery,True,42,20000,0.1,0.99,1.0,0.01,0.9995,0.768,0.768,45.189
