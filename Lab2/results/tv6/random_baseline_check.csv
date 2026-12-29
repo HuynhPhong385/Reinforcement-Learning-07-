@@ -1,0 +1,3 @@
+algorithm,experiment,is_slippery,env_id,map_name,max_steps,seed,episodes,wins,success_rate,gymnasium,numpy
+random,deterministic,False,FrozenLake-v1,4x4,100,42,2000,27,0.0135,1.4.0,2.3.5
+random,slippery,True,FrozenLake-v1,4x4,100,42,2000,36,0.018,1.4.0,2.3.5
